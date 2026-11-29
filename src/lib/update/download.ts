@@ -3,7 +3,7 @@ import { createReadStream } from "node:fs";
 import { chmod, open, rename, rm } from "node:fs/promises";
 import { WachiError } from "../../utils/error.ts";
 import { ensureParentDir } from "../../utils/paths.ts";
-import { VERSION } from "../../version.ts";
+import { USER_AGENT } from "../http/user-agent.ts";
 
 const MAX_UPDATE_BYTES = 256 * 1024 * 1024;
 
@@ -62,7 +62,7 @@ export const downloadReleaseAsset = async (
   const response = await fetchFn(downloadUrl, {
     headers: {
       Accept: "application/octet-stream",
-      "User-Agent": `wachi/${VERSION}`,
+      "User-Agent": USER_AGENT,
     },
     redirect: "follow",
     signal: AbortSignal.timeout(30_000),

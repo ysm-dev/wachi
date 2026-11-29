@@ -3,13 +3,13 @@ import { request as requestHttps } from "node:https";
 import { pipeline, Readable } from "node:stream";
 import { createBrotliDecompress, createGunzip, createInflate } from "node:zlib";
 import { ofetch } from "ofetch";
-import { VERSION } from "../../version.ts";
 import {
   isSafeDiscoveredHttpUrl,
   resolveSafeHttpAddresses,
   type SafeResolvedAddress,
 } from "../url/network-policy.ts";
 import { type NetworkFailureKind, NetworkLevelError } from "./check-connectivity.ts";
+import { USER_AGENT } from "./user-agent.ts";
 
 export const http = ofetch.create({
   timeout: 30_000,
@@ -17,7 +17,7 @@ export const http = ofetch.create({
   retryDelay: 1_000,
   retryStatusCodes: [408, 429, 500, 502, 503, 504],
   headers: {
-    "User-Agent": `wachi/${VERSION}`,
+    "User-Agent": USER_AGENT,
   },
 });
 
@@ -108,7 +108,7 @@ const requestPinnedAddress = async (
   // lookup. Connect to the validated IP directly while preserving Host/SNI.
   const tlsHostname = parsedUrl.hostname.replace(/^\[(.*)\]$/, "$1");
   const requestHeaders = new Headers(headers);
-  requestHeaders.set("User-Agent", `wachi/${VERSION}`);
+  requestHeaders.set("User-Agent", USER_AGENT);
   requestHeaders.set("Accept-Encoding", "gzip, deflate, br");
   requestHeaders.set("Connection", "close");
   // Bun 1.3.10 incorrectly includes a non-default HTTPS port in certificate

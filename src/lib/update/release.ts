@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { WachiError } from "../../utils/error.ts";
-import { VERSION } from "../../version.ts";
+import { USER_AGENT } from "../http/user-agent.ts";
 
 const RELEASE_API_URL = "https://api.github.com/repos/ysm-dev/wachi/releases/latest";
 
@@ -46,7 +46,7 @@ export const fetchLatestRelease = async (
   const response = await fetchFn(RELEASE_API_URL, {
     headers: {
       Accept: "application/vnd.github+json",
-      "User-Agent": `wachi/${VERSION}`,
+      "User-Agent": USER_AGENT,
     },
     signal: AbortSignal.timeout(5_000),
   });

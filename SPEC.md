@@ -522,14 +522,14 @@ export const http = ofetch.create({
   retryDelay: 1000,
   retryStatusCodes: [408, 429, 500, 502, 503, 504],
   headers: {
-    "User-Agent": `wachi/${version} (https://github.com/ysm-dev/wachi)`,
+    "User-Agent": USER_AGENT,
   },
 })
 ```
 
 - **Timeout:** 30 seconds per request
 - **Retry:** 3 retries with 1s delay on 408/429/500/502/503/504
-- **User-Agent:** `wachi/<version>`
+- **User-Agent:** A current desktop browser string (`src/lib/http/user-agent.ts`). Some hosts block feed readers by product token, so feed requests present a browser identity.
 - **Redirects:** Followed transparently by ofetch
 
 Feed fetches use a separate bounded client that connects to each validated DNS address directly:
